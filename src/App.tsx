@@ -31,6 +31,10 @@ function App() {
   const [dialog, setDialog] = useState<DialogType>(null);
   const [createImage, setCreateImage] = useState<string | undefined>();
   const [search, setSearch] = useState("");
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({});
+  const toggleGroup = useCallback((name: string) => {
+    setCollapsedGroups((prev) => ({ ...prev, [name]: !prev[name] }));
+  }, []);
   const [provider, setProvider] = useState<Provider>("docker");
   const [runtimeOverview, setRuntimeOverview] = useState<RuntimeOverview | null>(null);
   const [runtimeOverviewError, setRuntimeOverviewError] = useState<string | null>(null);
@@ -391,6 +395,8 @@ function App() {
                 onStopGroup={docker.stopContainerGroup}
                 onRemove={docker.removeContainer}
                 getEnv={docker.getContainerEnv}
+                collapsed={collapsedGroups}
+                onToggleGroup={toggleGroup}
               />
             )}
             {activeTab === "images" && (
