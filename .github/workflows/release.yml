@@ -103,7 +103,7 @@ jobs:
       - name: Verify packaged app version
         run: |
           EXPECTED="${TAG#v}"
-          APP="src-tauri/target/release/bundle/macos/Docker Tray.app"
+          APP="src-tauri/target/release/bundle/macos/Containbar.app"
           ACTUAL=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")
           test "$ACTUAL" = "$EXPECTED" || {
             echo "Packaged app version $ACTUAL does not match release $EXPECTED" >&2
@@ -143,3 +143,10 @@ jobs:
             ---
             ${{ needs.release.outputs.install_guide }}
           files: artifacts/tauri-macos/*
+
+  update-homebrew:
+    needs: upload-assets
+    uses: ./.github/workflows/update-homebrew.yml
+    secrets:
+      GH_TOKEN: ${{ secrets.GH_TOKEN }}
+      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}

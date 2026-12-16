@@ -1,13 +1,19 @@
-# Docker Tray
+# Containbar
+
+*Containers in your menu bar.*
+
+Formerly Docker Tray. The app identifier and settings storage key remain unchanged for compatibility.
+After upgrading, launch Containbar and reconfigure Start at Login.
+You can remove the old Docker Tray.app after confirming the new app works.
 
 <p align="center">
   <img src="src-tauri/icons/icon.png" width="128" />
 </p>
 
 <p align="center">
-  macOS 메뉴바에서 Docker 컨테이너, 이미지, 볼륨, 네트워크를 관리하는 경량 앱
+  A lightweight macOS menu bar app for managing Docker, Colima, and Apple Container.
   <br/>
-  Docker Desktop 없이도 동작하는 내장 런타임(Colima) 포함
+  Includes a built-in runtime (Colima) — no Docker Desktop required.
   <br/>
   <br/>
   <a href="https://www.apple.com/macos/"><img src="https://img.shields.io/badge/macOS-13+-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS"></a>
@@ -16,122 +22,127 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="License"></a>
   <br/>
   <br/>
-  한국어 / <a href="./README_EN.md">English</a>
+  English / <a href="./README_KO.md">한국어</a>
 </p>
 
 <p align="center">
-  <img src="assets/screenshot.png" width="420" />
+  <img src="assets/theme-comparison-refraction.png" width="512" alt="Containbar theme concept: Cobalt on the left, Liquid Glass on the right" />
+  <br/>
+  <sub>Cobalt / Liquid Glass — AI-generated theme concept, not an actual app capture.</sub>
 </p>
 
-## 기능
+## Features
 
-### Docker 런타임
-- **내장 런타임**: Colima 기반 경량 VM을 번들하여 Docker Desktop/OrbStack 없이 독립 실행
-- **외부 런타임 호환**: Docker Desktop, OrbStack 등 기존 런타임이 있으면 자동 감지하여 사용
-- **Apple Container**: macOS 26 이상 Apple Silicon에서 Apple `container` CLI 지원, Compose 실행 시 Mocker 자동 설치
-- **자동 시작**: 앱 실행 시 Docker가 없으면 내장 런타임 자동 시작
-- **로그인 시 실행**: Settings에서 "Start at Login" 토글
+### Docker Runtime
+- **Built-in Runtime**: Bundles Colima (lightweight VM) — works without Docker Desktop or OrbStack
+- **External Runtime Support**: Auto-detects Docker Desktop, OrbStack, etc.
+- **Apple Container**: Supports Apple's `container` CLI on macOS 26+ with Apple Silicon and installs Mocker on demand for Compose
+- **Auto Start**: Launches built-in runtime if no external Docker is found
+- **Start at Login**: Toggle in Settings
 
-### 컨테이너 관리
-- **시스템 트레이**: 메뉴바에 상주하며 클릭으로 토글, 우클릭으로 Quit
-- **컨테이너 관리**: 시작, 중지, 재시작, 삭제
-- **그룹 제어**: Compose 그룹 단위 시작/중지/삭제
-- **Compose 지원**: `docker-compose.yaml` 파일 불러와서 실행 (Docker/Colima는 Docker Compose, Apple Container는 Mocker 사용). Apple 전환 시 포트를 점유한 기존 Compose 프로젝트를 식별하고, 사용자 확인 후 안전하게 중지하고 계속할 수 있습니다.
-- **Apple Compose 자동 복원**: Apple Container에서 `restart: always` 및 `unless-stopped` 정책을 앱이 보존하여 런타임이나 앱 재시작 후 서비스와 네트워크 호스트 매핑을 복원
-- **이미지 관리**: Pull, 이미지에서 컨테이너 생성, 삭제
-- **볼륨 & 네트워크**: 조회 및 삭제
-- **검색/필터**: 모든 탭에서 이름, 이미지, 드라이버로 검색
-- **상세 보기**: 아이템 클릭으로 기본 정보 + 환경변수 확인, 우클릭으로 삭제
+### Container Management
+- **System Tray**: Lives in your menubar, click to toggle, right-click to quit
+- **Container Lifecycle**: Start, stop, restart, remove
+- **Group Control**: Start/stop/remove entire Compose groups
+- **Compose Support**: Import and run `docker-compose.yaml` files (Docker Compose on Docker/Colima, Mocker on Apple Container). When switching to Apple, Containbar identifies an existing Compose project that owns conflicting ports and can stop it after explicit confirmation.
+- **Apple Compose Restore**: Preserves `restart: always` and `unless-stopped` intent on Apple Container, restoring eligible services and network host mappings after the runtime or app restarts
+- **Image Management**: Pull, create containers from, and remove images
+- **Volume & Network**: Browse and remove
+- **Search/Filter**: Filter across all tabs by name, image, or driver
+- **Detail View**: Click to see info + env vars, right-click to delete
 
-### 로그 뷰어
-- **실시간 로그**: 1초 간격 incremental polling으로 새 로그만 추가
-- **Follow tail**: 새 로그 도착 시 자동 스크롤, 수동 스크롤하면 자동 해제
-- **타임스탬프 토글**: on/off 전환, 타임스탬프와 로그 본문 시각적 구분
-- **텍스트 복사**: 로그 텍스트 드래그 선택 + Cmd+C 복사
+### Log Viewer
+- **Real-time Logs**: 1-second incremental polling, appends only new lines
+- **Follow Tail**: Auto-scroll on new logs, auto-disables on manual scroll
+- **Timestamp Toggle**: Show/hide with visual separation
+- **Text Copy**: Select and Cmd+C to copy log text
 
-### 도구
-- **파일 탐색기**: 컨테이너 내부 파일 탐색 및 전송
-- **터미널 접속**: 실행 중인 컨테이너에 쉘 접속 (Ghostty, iTerm, Terminal.app 지원)
-- **창 크기 조절**: 하단 가장자리 드래그로 높이 조절
+### Tools
+- **File Explorer**: Browse and transfer files inside containers
+- **Terminal Access**: Open a shell into running containers (Ghostty, iTerm, Terminal.app)
+- **Resizable Window**: Drag the bottom edge to adjust height
 
-## 설치
+## Install
 
 ```bash
 brew install --cask yurseria/tap/containbar
 ```
 
-[Homebrew](https://brew.sh), macOS 13 이상, Apple Silicon이 필요합니다. 업데이트는 `brew update` 후 `brew upgrade --cask yurseria/tap/containbar`로 진행합니다.
+Requires [Homebrew](https://brew.sh), macOS 13+, and Apple Silicon. Update with `brew update` followed by `brew upgrade --cask yurseria/tap/containbar`.
 
-## Docker 런타임
+The app is not Developer ID signed or notarized. If macOS blocks it, use **System Settings → Privacy & Security → Open Anyway** only if you trust the app. Homebrew does not bypass Gatekeeper. The v0.6.0 release still installs **Docker Tray.app**; a future renamed release will install **Containbar.app**.
 
-Docker Tray는 Docker Desktop 없이도 동작합니다.
+See the [Homebrew Tap](https://github.com/yurseria/homebrew-tap) for existing-install guidance and [release integration](.github/HOMEBREW.md) for maintainers.
 
-| | 외부 런타임 | 내장 런타임 |
+## Docker Runtime
+
+Containbar works without Docker Desktop.
+
+| | External Runtime | Built-in Runtime |
 |---|---|---|
-| **방식** | Docker Desktop, OrbStack 등 | 번들된 Colima (경량 VM) |
-| **감지** | 앱 시작 시 자동 감지 | 외부 런타임 없을 때 자동 시작 |
-| **추가 설치** | 필요 없음 | 필요 없음 (앱에 포함) |
-| **앱 크기** | 13MB | ~126MB (Colima + Lima + Docker CLI 포함) |
+| **How** | Docker Desktop, OrbStack, etc. | Bundled Colima (lightweight VM) |
+| **Detection** | Auto-detected on launch | Auto-starts when no external runtime |
+| **Extra Install** | Not needed | Not needed (included in app) |
+| **App Size** | 13MB | ~126MB (Colima + Lima + Docker CLI) |
 
-내장 런타임 첫 실행 시 VM 이미지를 다운로드합니다 (~200MB, 한 번만). 완료되면 macOS 알림으로 안내합니다.
+On first run with built-in runtime, a VM image is downloaded (~200MB, one-time). A macOS notification is sent when ready.
 
-## 기술 스택
+## Tech Stack
 
-- **프론트엔드**: React 19, TypeScript, Vite
-- **백엔드**: Rust, Tauri 2, Bollard (Docker API)
-- **런타임**: Colima, Lima, Docker CLI (번들)
-- **Node**: 22 (`.nvmrc` 참고)
+- **Frontend**: React 19, TypeScript, Vite
+- **Backend**: Rust, Tauri 2, Bollard (Docker API)
+- **Runtime**: Colima, Lima, Docker CLI (bundled)
+- **Node**: 22 (see `.nvmrc`)
 
-## 사전 요구사항
+## Prerequisites
 
-사용 시:
+Usage:
 - macOS 13+
 
-개발 시:
+Development:
 - [Rust](https://rustup.rs/)
 - [Node.js 22+](https://nodejs.org/)
-- [Colima](https://github.com/abiosoft/colima) (`brew install colima` — 런타임 번들링용)
-- Docker 인증 헬퍼 (`brew install docker-credential-helper` — 런타임 번들링용)
+- [Colima](https://github.com/abiosoft/colima) (`brew install colima` — for runtime bundling)
+- Docker credential helper (`brew install docker-credential-helper` — for runtime bundling)
 
-## 개발
+## Development
 
 ```bash
 npm install
 npm run dev:tauri
 ```
 
-## 빌드
+## Build
 
 ```bash
-# 런타임 번들링 (첫 빌드 시)
+# Bundle runtime (first build)
 ./scripts/bundle-runtime.sh
 
-# 앱 빌드
+# Build app
 npm run tauri build
 ```
 
-빌드된 앱은 `src-tauri/target/release/bundle/`에 생성됩니다.
+The built app will be in `src-tauri/target/release/bundle/`.
 
-## 프로젝트 구조
+## Project Structure
 
 ```
-├── src/                    # React 프론트엔드
-│   ├── components/         # UI 컴포넌트
-│   ├── hooks/              # useDocker 훅
-│   └── types.ts            # TypeScript 타입
-├── src-tauri/              # Rust 백엔드
+├── src/                    # React frontend
+│   ├── components/         # UI components
+│   ├── hooks/              # useDocker hook
+│   └── types.ts            # TypeScript types
+├── src-tauri/              # Rust backend
 │   ├── src/
-│   │   ├── docker.rs       # Docker API 커맨드
-│   │   ├── runtime.rs      # Colima 런타임 관리
-│   │   └── lib.rs          # Tauri 앱 설정, 트레이, 윈도우
-│   ├── runtime/            # 번들된 바이너리 (git 제외)
-│   └── tauri.conf.json     # Tauri 설정
+│   │   ├── docker.rs       # Docker API commands
+│   │   ├── runtime.rs      # Colima runtime management
+│   │   └── lib.rs          # Tauri app setup, tray, windows
+│   ├── runtime/            # Bundled binaries (git ignored)
+│   └── tauri.conf.json     # Tauri config
 ├── scripts/
-│   ├── bundle-runtime.sh   # Colima/Lima/Docker CLI 번들링
-│   └── install.sh          # 구 설치 스크립트 (사용 중단, Homebrew로 대체)
+│   └── bundle-runtime.sh   # Bundle Colima/Lima/Docker CLI
 └── vite.config.ts
 ```
 
-## 라이선스
+## License
 
 MIT
