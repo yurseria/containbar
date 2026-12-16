@@ -1,3 +1,24 @@
+# v0.7.0 (Wed Dec 16 2026)
+
+#### 🚀 Enhancement
+
+- feat: refresh Homebrew tap after releases and replace shell installers ([@yurseria](https://github.com/yurseria))
+- feat: Containbar 리브랜딩 및 테마 비교 이미지 추가 [#2](https://github.com/yurseria/containbar/pull/2) ([@yurseria](https://github.com/yurseria))
+
+#### 🐛 Bug Fix
+
+- chore: merge main into release for Containbar rebrand ([@yurseria](https://github.com/yurseria))
+- fix: keep container group collapse state across tab switches ([@yurseria](https://github.com/yurseria))
+- fix: resolve Docker credential helper for compose ([@yurseria](https://github.com/yurseria))
+- fix: restore tray clicks on macOS 27 ([@yurseria](https://github.com/yurseria))
+- docs: make English the default README with Korean option ([@yurseria](https://github.com/yurseria))
+
+#### Authors: 1
+
+- minsu ([@yurseria](https://github.com/yurseria))
+
+---
+
 # v0.6.3 (Wed Dec 16 2026)
 
 #### 🐛 Bug Fix
