@@ -57,8 +57,10 @@
 ## 설치
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/yurseria/docker-tray/main/scripts/install.sh | bash
+brew install --cask yurseria/tap/containbar
 ```
+
+[Homebrew](https://brew.sh), macOS 13 이상, Apple Silicon이 필요합니다. 업데이트는 `brew update` 후 `brew upgrade --cask yurseria/tap/containbar`로 진행합니다.
 
 ## Docker 런타임
 
@@ -126,7 +128,7 @@ npm run tauri build
 │   └── tauri.conf.json     # Tauri 설정
 ├── scripts/
 │   ├── bundle-runtime.sh   # Colima/Lima/Docker CLI 번들링
-│   └── install.sh          # 원클릭 설치 스크립트
+│   └── install.sh          # 구 설치 스크립트 (사용 중단, Homebrew로 대체)
 └── vite.config.ts
 ```
 

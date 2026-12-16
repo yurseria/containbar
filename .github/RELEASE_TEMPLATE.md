@@ -1,12 +1,12 @@
 ## Install
 
-### macOS (Quick Install)
+### macOS (Homebrew)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/yurseria/docker-tray/main/scripts/install.sh | bash
+brew install --cask yurseria/tap/containbar
 ```
 
-> `curl`, `jq` 필요
+> Homebrew, macOS 13 이상, Apple Silicon 필요
 
 ### macOS (수동 설치)
 
