@@ -14,14 +14,16 @@ interface Props {
   onStopGroup: (ids: string[]) => Promise<void>;
   onRemove: (id: string, force?: boolean) => Promise<void>;
   getEnv: (id: string) => Promise<string[]>;
+  // Owned by App so the collapse state survives tab switches (this component unmounts).
+  collapsed: Record<string, boolean>;
+  onToggleGroup: (name: string) => void;
 }
 
 function displayContainerId(id: string) {
   return /^[a-f0-9]{24,}$/i.test(id) ? id.slice(0, 12) : id;
 }
 
-export function ContainersTab({ groups, search, onStart, onStop, onRestart, onStartGroup, onStopGroup, onRemove, getEnv }: Props) {
-  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+export function ContainersTab({ groups, search, onStart, onStop, onRestart, onStartGroup, onStopGroup, onRemove, getEnv, collapsed, onToggleGroup }: Props) {
   const [expanded, setExpanded] = useState<string | null>(null);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [groupLoading, setGroupLoading] = useState<string | null>(null);
@@ -35,9 +37,6 @@ export function ContainersTab({ groups, search, onStart, onStop, onRestart, onSt
       });
     }
   }, [expanded, envVars, getEnv]);
-
-  const toggle = (name: string) =>
-    setCollapsed((prev) => ({ ...prev, [name]: !prev[name] }));
 
   const handleAction = async (id: string, action: (id: string) => Promise<void>) => {
     setActionLoading(id);
@@ -118,7 +117,7 @@ export function ContainersTab({ groups, search, onStart, onStop, onRestart, onSt
           <div key={group.name} className="group">
             <div
               className="group-header glass-surface"
-              onClick={() => toggle(group.name)}
+              onClick={() => onToggleGroup(group.name)}
               onContextMenu={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
