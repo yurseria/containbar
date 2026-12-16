@@ -1,6 +1,6 @@
 [package]
 name = "containbar"
-version = "0.6.3"
+version = "0.7.0"
 description = "Containers in your menu bar — Docker, Colima, and Apple Container"
 authors = ["yurseria"]
 edition = "2021"
