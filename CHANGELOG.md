@@ -1,3 +1,15 @@
+# v0.6.3 (Wed Dec 16 2026)
+
+#### 🐛 Bug Fix
+
+- fix: keep container group collapse state across tab switches ([@yurseria](https://github.com/yurseria))
+
+#### Authors: 1
+
+- minsu ([@yurseria](https://github.com/yurseria))
+
+---
+
 # v0.6.2 (Thu Nov 05 2026)
 
 #### 🐛 Bug Fix
